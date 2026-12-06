@@ -1,0 +1,91 @@
+
+# Nobel Fizik Ödülleri
+
+## Öğrenci Bilgileri
+
+- Öğrenci No: G231210077
+- Ders: BSM447 Mobil Uygulama Geliştirme
+- Dönem: 2026-2027 Güz
+- Konu: K08 - Nobel Ödülleri
+- Varyant: A - Fizik
+- Ek Kural: 2 - A-Z / Z-A Sıralama
+
+## Projenin Amacı
+
+Nobel Fizik Ödülü sahiplerinin API üzerinden
+listelenmesini, aranmasını, detaylarının
+incelenmesini ve kaydedilmesini sağlayan
+bir mobil uygulama geliştirmek.
+
+## Kullanılan Teknolojiler
+
+- React Native
+- Expo
+- JavaScript
+- React Navigation
+- Bottom Tab Navigator
+- Native Stack Navigator
+
+## API
+
+Nobel Prize API
+
+https://api.nobelprize.org/2.1/laureates?limit=30&nobelPrizeCategory=phy
+
+## Uygulama Ekranları
+
+### Liste Ekranı
+
+Nobel Fizik Ödülü sahiplerinin listeleneceği
+ve aranabileceği ekrandır.
+
+### Detay Ekranı
+
+Seçilen ödül sahibinin bilgilerinin
+gösterileceği ekrandır.
+
+### Kaydedilenler Ekranı
+
+Kullanıcının kaydettiği ödül sahiplerinin
+gösterileceği ekrandır.
+
+## Kalıcı Veri Yöntemi
+
+AsyncStorage kullanılacaktır.
+Henüz geliştirme aşamasındadır.
+
+## Projenin Çalıştırılması
+
+npm install
+
+npx expo start
+
+## Geliştirme Günlüğü
+
+### 06.12.2026 - Commit 01
+
+- Expo projesi oluşturuldu.
+- Gerekli kütüphaneler kuruldu.
+- Proje klasör yapısı oluşturuldu.
+- Liste ekranı geliştirildi.
+- Detay ekranı geliştirildi.
+- Kaydedilenler ekranı geliştirildi.
+- Stack Navigator oluşturuldu.
+- Bottom Tab Navigator oluşturuldu.
+- Ekranlar arası parametre aktarımı eklendi.
+- Temel arayüz tasarımları oluşturuldu.
+- Web bağımlılıkları kuruldu.
+- Uygulama çalıştırıldı ve ekran geçişleri test edildi.
+
+## Ekran Görüntüleri
+
+Proje tamamlandığında eklenecektir.
+
+## APK Bağlantısı
+
+Proje tamamlandığında eklenecektir.
+
+## Uygulama Tanıtım Videosu
+
+Proje tamamlandığında eklenecektir.
+

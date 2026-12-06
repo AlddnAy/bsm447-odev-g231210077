@@ -1,0 +1,30 @@
+
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# AI editor configuration
+.claude/
+AGENTS.md
+
+# Environment files
+.env
+.env.*
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build files
+*.apk
+*.aab
+
+# System files
+.DS_Store
+Thumbs.db
