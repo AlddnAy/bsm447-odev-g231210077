@@ -77,6 +77,19 @@ npx expo start
 - Web bağımlılıkları kuruldu.
 - Uygulama çalıştırıldı ve ekran geçişleri test edildi.
 
+### 07.12.2026 - Commit 02
+
+- Nobel Prize API bağlantısı oluşturuldu.
+- API işlemleri services/api.js dosyasına taşındı.
+- Fetch ile gerçek Nobel Fizik Ödülü verileri çekildi.
+- useState ve useEffect kullanılarak veri yönetimi sağlandı.
+- Örnek veri kaldırılarak gerçek API verileri kullanıldı.
+- FlatList ile dinamik listeleme gerçekleştirildi.
+- keyExtractor ile benzersiz kayıt anahtarları tanımlandı.
+- Yükleniyor göstergesi eklendi.
+- Hata yönetimi ve tekrar deneme butonu oluşturuldu.
+- API verilerinin detay ekranına aktarılması sağlandı.
+
 ## Ekran Görüntüleri
 
 Proje tamamlandığında eklenecektir.
