@@ -19,6 +19,9 @@ export default function ListScreen({ navigation }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Arama metnini tutan state
+  const [search, setSearch] = useState('');
+
   async function loadLaureates() {
     try {
       setLoading(true);
@@ -29,7 +32,9 @@ export default function ListScreen({ navigation }) {
       setLaureates(data);
 
     } catch (err) {
-      setError('Veriler alınamadı. İnternet bağlantınızı kontrol edin.');
+      setError(
+        'Veriler alınamadı. İnternet bağlantınızı kontrol edin.'
+      );
 
     } finally {
       setLoading(false);
@@ -40,12 +45,25 @@ export default function ListScreen({ navigation }) {
     loadLaureates();
   }, []);
 
-  function renderItem({ item }) {
-
-    const name =
+  // Ödül sahibinin adını döndüren fonksiyon
+  function getLaureateName(item) {
+    return (
       item.knownName?.en ||
       item.orgName?.en ||
-      'Bilinmeyen ödül sahibi';
+      'Bilinmeyen ödül sahibi'
+    );
+  }
+
+  // Arama metnine göre listeyi filtreleme
+  const filteredLaureates = laureates.filter((item) => {
+    const name = getLaureateName(item).toLowerCase();
+
+    return name.includes(search.trim().toLowerCase());
+  });
+
+  function renderItem({ item }) {
+
+    const name = getLaureateName(item);
 
     const prize = item.nobelPrizes?.find(
       (prize) => prize.category?.en === 'Physics'
@@ -64,11 +82,34 @@ export default function ListScreen({ navigation }) {
           })
         }
       >
-        <Text style={styles.cardTitle}>{name}</Text>
 
-        <Text style={styles.cardYear}>
-          Fizik Ödülü - {year}
-        </Text>
+        <View style={styles.cardHeader}>
+
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>
+              {name.charAt(0).toUpperCase()}
+            </Text>
+          </View>
+
+          <View style={styles.cardInfo}>
+
+            <Text style={styles.cardTitle}>
+              {name}
+            </Text>
+
+            <Text style={styles.cardCategory}>
+              Nobel Fizik Ödülü
+            </Text>
+
+          </View>
+
+          <View style={styles.yearBadge}>
+            <Text style={styles.yearText}>
+              {year}
+            </Text>
+          </View>
+
+        </View>
 
         <Text style={styles.detailText}>
           Detayları görüntüle →
@@ -81,21 +122,39 @@ export default function ListScreen({ navigation }) {
   return (
     <View style={styles.container}>
 
-      <Text style={styles.title}>Nobel Ödülleri</Text>
+      <Text style={styles.title}>
+        Nobel Ödülleri
+      </Text>
 
       <Text style={styles.subtitle}>
         Fizik Ödülü Sahipleri
       </Text>
 
-      <TextInput
-        style={styles.searchInput}
-        placeholder="Ödül sahibi ara..."
-        placeholderTextColor="#888"
-      />
+      <View style={styles.searchContainer}>
+
+        <TextInput
+          style={styles.searchInput}
+          placeholder="Ödül sahibi ara..."
+          placeholderTextColor="#888"
+          value={search}
+          onChangeText={setSearch}
+        />
+
+        {search.length > 0 && (
+          <TouchableOpacity
+            onPress={() => setSearch('')}
+            style={styles.clearButton}
+          >
+            <Text style={styles.clearText}>×</Text>
+          </TouchableOpacity>
+        )}
+
+      </View>
 
       {loading ? (
 
         <View style={styles.center}>
+
           <ActivityIndicator
             size="large"
             color="#172554"
@@ -104,6 +163,7 @@ export default function ListScreen({ navigation }) {
           <Text style={styles.statusText}>
             Nobel ödülleri yükleniyor...
           </Text>
+
         </View>
 
       ) : error ? (
@@ -127,12 +187,34 @@ export default function ListScreen({ navigation }) {
 
       ) : (
 
-        <FlatList
-          data={laureates}
-          renderItem={renderItem}
-          keyExtractor={(item) => String(item.id)}
-          showsVerticalScrollIndicator={false}
-        />
+        <>
+
+          <Text style={styles.resultCount}>
+            {filteredLaureates.length} kayıt bulundu
+          </Text>
+
+          <FlatList
+            data={filteredLaureates}
+            renderItem={renderItem}
+            keyExtractor={(item) => String(item.id)}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.listContent}
+            ListEmptyComponent={
+              <View style={styles.emptyContainer}>
+
+                <Text style={styles.emptyTitle}>
+                  Sonuç bulunamadı
+                </Text>
+
+                <Text style={styles.emptyText}>
+                  Farklı bir isim ile tekrar arama yapabilirsiniz.
+                </Text>
+
+              </View>
+            }
+          />
+
+        </>
 
       )}
 
@@ -141,6 +223,7 @@ export default function ListScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
     padding: 20,
@@ -160,41 +243,108 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
-  searchInput: {
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#CBD5E1',
     borderRadius: 10,
+    marginBottom: 12,
+  },
+
+  searchInput: {
+    flex: 1,
     padding: 12,
     fontSize: 16,
-    marginBottom: 20,
+    color: '#172554',
+  },
+
+  clearButton: {
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+  },
+
+  clearText: {
+    fontSize: 24,
+    color: '#64748B',
+  },
+
+  resultCount: {
+    fontSize: 14,
+    color: '#64748B',
+    marginBottom: 15,
+  },
+
+  listContent: {
+    flexGrow: 1,
+    paddingBottom: 15,
   },
 
   card: {
     backgroundColor: '#FFFFFF',
-    padding: 18,
+    padding: 16,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#E2E8F0',
     marginBottom: 12,
   },
 
-  cardTitle: {
-    fontSize: 18,
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  avatar: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    backgroundColor: '#E8EDF7',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+
+  avatarText: {
+    fontSize: 22,
     fontWeight: 'bold',
     color: '#172554',
   },
 
-  cardYear: {
-    fontSize: 14,
+  cardInfo: {
+    flex: 1,
+  },
+
+  cardTitle: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#172554',
+  },
+
+  cardCategory: {
+    fontSize: 13,
     color: '#64748B',
-    marginTop: 8,
+    marginTop: 5,
+  },
+
+  yearBadge: {
+    backgroundColor: '#FFF4D6',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+    marginLeft: 8,
+  },
+
+  yearText: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: '#92700C',
   },
 
   detailText: {
     fontSize: 13,
     color: '#B8860B',
-    marginTop: 12,
+    marginTop: 15,
     fontWeight: 'bold',
   },
 
@@ -228,4 +378,25 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 16,
   },
+
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+
+  emptyTitle: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: '#172554',
+  },
+
+  emptyText: {
+    fontSize: 15,
+    color: '#64748B',
+    textAlign: 'center',
+    marginTop: 10,
+  },
+
 });

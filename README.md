@@ -90,6 +90,23 @@ npx expo start
 - Hata yönetimi ve tekrar deneme butonu oluşturuldu.
 - API verilerinin detay ekranına aktarılması sağlandı.
 
+
+### 08.12.2026 - Commit 03
+
+- TextInput ile dinamik arama sistemi geliştirildi.
+- useState ile arama metni yönetildi.
+- filter ve includes ile isim bazlı filtreleme eklendi.
+- Büyük/küçük harfe duyarsız arama sağlandı.
+- Arama metnindeki gereksiz boşluklar temizlendi.
+- Arama sonucuna göre kayıt sayısı gösterildi.
+- Arama temizleme butonu eklendi.
+- ListEmptyComponent ile boş sonuç ekranı oluşturuldu.
+- Liste kartlarının görsel tasarımı iyileştirildi.
+- Ödül yılı için rozet tasarımı eklendi.
+- İsimlerin baş harflerinden avatar oluşturuldu.
+- Filtrelenen kayıtların detay ekranına geçişi korundu.
+
+
 ## Ekran Görüntüleri
 
 Proje tamamlandığında eklenecektir.
