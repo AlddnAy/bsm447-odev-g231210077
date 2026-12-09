@@ -1,99 +1,346 @@
 
 import React from 'react';
+
 import {
   View,
   Text,
   StyleSheet,
+  ScrollView,
   TouchableOpacity,
+  Linking,
+  Alert,
 } from 'react-native';
 
 export default function DetailScreen({ route }) {
 
-  const { name, year } = route.params;
+  // Liste ekranından gönderilen bilgiler
+  const { name, year, laureate } = route.params;
+
+  // Fizik ödülünü bulma
+  const prize = laureate?.nobelPrizes?.find(
+    (prize) => prize.category?.en === 'Physics'
+  );
+
+  // API üzerinden gelen detay bilgileri
+  const birthDate =
+    laureate?.birth?.date || 'Bilgi bulunamadı';
+
+  const birthCountry =
+    laureate?.birth?.place?.country?.en ||
+    'Bilgi bulunamadı';
+
+  const motivation =
+    prize?.motivation?.en ||
+    'Ödül gerekçesi bulunamadı.';
+
+  const wikipedia = laureate?.wikipedia?.english;
+
+  const wikipediaUrl =
+    typeof wikipedia === 'string'
+      ? wikipedia
+      : wikipedia?.href;
+
+  // Wikipedia sayfasını açma
+  async function openWikipedia() {
+    if (!wikipediaUrl) {
+      Alert.alert(
+        'Bilgi',
+        'Wikipedia bağlantısı bulunamadı.'
+      );
+      return;
+    }
+
+    try {
+      await Linking.openURL(wikipediaUrl);
+    } catch (error) {
+      Alert.alert(
+        'Hata',
+        'Wikipedia sayfası açılamadı.'
+      );
+    }
+  }
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
+    >
 
-      <View style={styles.card}>
+      {/* Ödül sahibi başlık kartı */}
 
-        <Text style={styles.title}>{name}</Text>
+      <View style={styles.profileCard}>
+
+        <View style={styles.avatar}>
+
+          <Text style={styles.avatarText}>
+            {name.charAt(0).toUpperCase()}
+          </Text>
+
+        </View>
+
+        <Text style={styles.title}>
+          {name}
+        </Text>
 
         <Text style={styles.category}>
           Nobel Fizik Ödülü
         </Text>
 
-        <Text style={styles.label}>Ödül yılı</Text>
+        <View style={styles.yearBadge}>
 
-        <Text style={styles.value}>{year}</Text>
+          <Text style={styles.yearText}>
+            {year}
+          </Text>
 
-        <Text style={styles.label}>Doğum tarihi</Text>
-
-        <Text style={styles.value}>Henüz yüklenmedi</Text>
-
-        <Text style={styles.label}>Doğduğu ülke</Text>
-
-        <Text style={styles.value}>Henüz yüklenmedi</Text>
-
-        <Text style={styles.label}>Ödül alma gerekçesi</Text>
-
-        <Text style={styles.value}>Henüz yüklenmedi</Text>
-
-        <TouchableOpacity
-          style={styles.button}
-          disabled={true}
-        >
-          <Text style={styles.buttonText}>Kaydet</Text>
-        </TouchableOpacity>
+        </View>
 
       </View>
 
-    </View>
+      {/* Kişisel bilgiler */}
+
+      <View style={styles.card}>
+
+        <Text style={styles.sectionTitle}>
+          Kişisel Bilgiler
+        </Text>
+
+        <Text style={styles.label}>
+          Doğum Tarihi
+        </Text>
+
+        <Text style={styles.value}>
+          {birthDate}
+        </Text>
+
+        <View style={styles.divider} />
+
+        <Text style={styles.label}>
+          Doğduğu Ülke
+        </Text>
+
+        <Text style={styles.value}>
+          {birthCountry}
+        </Text>
+
+      </View>
+
+      {/* Nobel ödülü bilgileri */}
+
+      <View style={styles.card}>
+
+        <Text style={styles.sectionTitle}>
+          Nobel Ödülü Bilgileri
+        </Text>
+
+        <Text style={styles.label}>
+          Ödül Kategorisi
+        </Text>
+
+        <Text style={styles.value}>
+          Fizik
+        </Text>
+
+        <View style={styles.divider} />
+
+        <Text style={styles.label}>
+          Ödül Yılı
+        </Text>
+
+        <Text style={styles.value}>
+          {year}
+        </Text>
+
+        <View style={styles.divider} />
+
+        <Text style={styles.label}>
+          Ödül Alma Gerekçesi
+        </Text>
+
+        <Text style={styles.motivation}>
+          {motivation}
+        </Text>
+
+      </View>
+
+      {/* Wikipedia bağlantısı */}
+
+      {wikipediaUrl ? (
+
+        <TouchableOpacity
+          style={styles.wikipediaButton}
+          onPress={openWikipedia}
+        >
+
+          <Text style={styles.wikipediaText}>
+            Wikipedia Sayfasını Aç
+          </Text>
+
+        </TouchableOpacity>
+
+      ) : (
+
+        <Text style={styles.noLinkText}>
+          Wikipedia bağlantısı bulunamadı.
+        </Text>
+
+      )}
+
+      {/* Kaydet butonu sonraki committe
+          aktif hale getirilecek */}
+
+      <TouchableOpacity
+        style={styles.saveButton}
+        disabled={true}
+      >
+
+        <Text style={styles.saveButtonText}>
+          Kaydet
+        </Text>
+
+      </TouchableOpacity>
+
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
+
   container: {
     flex: 1,
-    padding: 20,
     backgroundColor: '#F5F6FA',
   },
+
+  content: {
+    padding: 20,
+    paddingBottom: 35,
+  },
+
+  profileCard: {
+    backgroundColor: '#172554',
+    borderRadius: 16,
+    padding: 25,
+    alignItems: 'center',
+    marginBottom: 18,
+  },
+
+  avatar: {
+    width: 85,
+    height: 85,
+    borderRadius: 42.5,
+    backgroundColor: '#E8EDF7',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 15,
+  },
+
+  avatarText: {
+    fontSize: 38,
+    fontWeight: 'bold',
+    color: '#172554',
+  },
+
+  title: {
+    fontSize: 25,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
+  },
+
+  category: {
+    fontSize: 16,
+    color: '#CBD5E1',
+    marginTop: 8,
+  },
+
+  yearBadge: {
+    backgroundColor: '#FFF4D6',
+    borderRadius: 8,
+    paddingVertical: 7,
+    paddingHorizontal: 18,
+    marginTop: 15,
+  },
+
+  yearText: {
+    fontSize: 17,
+    fontWeight: 'bold',
+    color: '#92700C',
+  },
+
   card: {
     backgroundColor: '#FFFFFF',
     padding: 20,
     borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    marginBottom: 15,
   },
-  title: {
-    fontSize: 26,
+
+  sectionTitle: {
+    fontSize: 19,
     fontWeight: 'bold',
     color: '#172554',
+    marginBottom: 18,
   },
-  category: {
-    fontSize: 16,
-    color: '#B8860B',
-    marginTop: 8,
-    marginBottom: 20,
-  },
+
   label: {
-    fontSize: 15,
+    fontSize: 14,
     fontWeight: 'bold',
     color: '#334155',
-    marginTop: 15,
+    marginBottom: 6,
   },
+
   value: {
     fontSize: 16,
     color: '#64748B',
-    marginTop: 5,
   },
-  button: {
-    backgroundColor: '#94A3B8',
+
+  divider: {
+    height: 1,
+    backgroundColor: '#E2E8F0',
+    marginVertical: 15,
+  },
+
+  motivation: {
+    fontSize: 15,
+    lineHeight: 24,
+    color: '#475569',
+  },
+
+  wikipediaButton: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#172554',
     borderRadius: 10,
     padding: 15,
-    marginTop: 25,
+    marginBottom: 12,
   },
-  buttonText: {
-    color: '#FFFFFF',
+
+  wikipediaText: {
     fontSize: 16,
     fontWeight: 'bold',
+    color: '#172554',
     textAlign: 'center',
   },
+
+  noLinkText: {
+    fontSize: 14,
+    color: '#64748B',
+    textAlign: 'center',
+    marginBottom: 15,
+  },
+
+  saveButton: {
+    backgroundColor: '#94A3B8',
+    borderRadius: 10,
+    padding: 16,
+  },
+
+  saveButtonText: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
+  },
+
 });

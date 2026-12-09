@@ -106,6 +106,21 @@ npx expo start
 - İsimlerin baş harflerinden avatar oluşturuldu.
 - Filtrelenen kayıtların detay ekranına geçişi korundu.
 
+### 09.12.2026 - Commit 04
+
+- Dinamik detay ekranı geliştirildi.
+- route.params ile ödül sahibi verileri alındı.
+- Doğum tarihi ve ülke bilgisi gösterildi.
+- Nobel Fizik Ödülü bilgileri dinamik hale getirildi.
+- Ödül alma gerekçesi API verilerinden alındı.
+- find ile fizik kategorisindeki ödül seçildi.
+- Optional chaining ile eksik veri kontrolü sağlandı.
+- Eksik bilgiler için varsayılan mesajlar eklendi.
+- Linking ile Wikipedia bağlantısı oluşturuldu.
+- Harici bağlantılar için hata yönetimi eklendi.
+- ScrollView ile kaydırılabilir detay ekranı oluşturuldu.
+- Detay ekranının görsel tasarımı iyileştirildi.
+
 
 ## Ekran Görüntüleri
 
