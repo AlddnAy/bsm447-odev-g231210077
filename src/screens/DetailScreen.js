@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { useSaved } from '../context/SavedContext';
 
 import {
   View,
@@ -15,6 +16,20 @@ export default function DetailScreen({ route }) {
 
   // Liste ekranından gönderilen bilgiler
   const { name, year, laureate } = route.params;
+
+
+  const {
+    isSaved,
+    addLaureate,
+    removeLaureate,
+    isLoading,
+    isSaving,
+    storageError,
+    loadSavedLaureates,
+  } = useSaved();
+
+  const saved = isSaved(laureate?.id);
+
 
   // Fizik ödülünü bulma
   const prize = laureate?.nobelPrizes?.find(
@@ -49,6 +64,40 @@ export default function DetailScreen({ route }) {
       );
       return;
     }
+
+
+  async function handleSave() {
+
+    if (!laureate?.id) {
+
+      Alert.alert(
+        'Hata',
+        'Ödül sahibi bilgisi bulunamadı.'
+      );
+
+      return;
+    }
+
+    let success;
+
+    if (saved) {
+
+      success = await removeLaureate(laureate.id);
+
+    } else {
+
+      success = await addLaureate(laureate);
+    }
+
+    if (!success) {
+
+      Alert.alert(
+        'Hata',
+        'Kayıt işlemi tamamlanamadı.'
+      );
+    }
+  }
+
 
     try {
       await Linking.openURL(wikipediaUrl);
@@ -165,26 +214,47 @@ export default function DetailScreen({ route }) {
 
       {/* Wikipedia bağlantısı */}
 
-      {wikipediaUrl ? (
 
-        <TouchableOpacity
-          style={styles.wikipediaButton}
-          onPress={openWikipedia}
-        >
+  {storageError ? (
 
-          <Text style={styles.wikipediaText}>
-            Wikipedia Sayfasını Aç
-          </Text>
+    <TouchableOpacity
+      style={styles.saveButton}
+      onPress={loadSavedLaureates}
+      disabled={isLoading}
+    >
+      <Text style={styles.saveButtonText}>
+        Kayıtlar yüklenemedi - Tekrar Dene
+      </Text>
+    </TouchableOpacity>
 
-        </TouchableOpacity>
+  ) : (
 
-      ) : (
+    <TouchableOpacity
+      style={[
+        styles.saveButton,
+        saved && styles.removeButton,
+        (isLoading || isSaving) && styles.disabledButton,
+      ]}
+      onPress={handleSave}
+      disabled={isLoading || isSaving}
+    >
 
-        <Text style={styles.noLinkText}>
-          Wikipedia bağlantısı bulunamadı.
-        </Text>
+      <Text style={styles.saveButtonText}>
 
-      )}
+        {isLoading
+          ? 'Kayıtlar yükleniyor...'
+          : isSaving
+            ? 'İşlem yapılıyor...'
+            : saved
+              ? 'Kaydedilenlerden Çıkar'
+              : 'Kaydet'}
+
+      </Text>
+
+    </TouchableOpacity>
+
+)}
+
 
       {/* Kaydet butonu sonraki committe
           aktif hale getirilecek */}

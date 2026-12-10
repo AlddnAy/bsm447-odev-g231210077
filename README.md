@@ -60,6 +60,19 @@ npm install
 
 npx expo start
 
+
+## Kalıcı Veri Yöntemi
+
+AsyncStorage kullanılmaktadır.
+
+Kaydedilen Nobel ödülü sahipleri JSON formatında
+cihazın yerel depolama alanında saklanmaktadır.
+
+React Context API ile ortak kayıt yönetimi
+sağlanmaktadır. Uygulama yeniden açıldığında
+kaydedilen veriler geri yüklenmektedir.
+
+
 ## Geliştirme Günlüğü
 
 ### 06.12.2026 - Commit 01
@@ -120,6 +133,20 @@ npx expo start
 - Harici bağlantılar için hata yönetimi eklendi.
 - ScrollView ile kaydırılabilir detay ekranı oluşturuldu.
 - Detay ekranının görsel tasarımı iyileştirildi.
+
+### 10.12.2026 - Commit 05
+
+- AsyncStorage entegrasyonu gerçekleştirildi.
+- SavedContext ile ortak kayıt yönetimi oluşturuldu.
+- SavedProvider uygulamaya bağlandı.
+- useContext ve özel useSaved Hook'u oluşturuldu.
+- Kaydet ve kaydedilenlerden çıkar fonksiyonları yazıldı.
+- Aynı kişinin tekrar kaydedilmesi engellendi.
+- JSON.stringify ve JSON.parse ile veri dönüşümü sağlandı.
+- Uygulama açılışında kayıtların yüklenmesi sağlandı.
+- Kayıt durumuna göre dinamik buton tasarımı eklendi.
+- Depolama hataları için hata yönetimi oluşturuldu.
+- Eş zamanlı kayıt işlemleri kontrol altına alındı.
 
 
 ## Ekran Görüntüleri
