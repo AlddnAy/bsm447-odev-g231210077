@@ -73,6 +73,20 @@ sağlanmaktadır. Uygulama yeniden açıldığında
 kaydedilen veriler geri yüklenmektedir.
 
 
+### Kaydedilenler Ekranı
+
+AsyncStorage ile kalıcı olarak saklanan Nobel Fizik
+Ödülü sahiplerinin listelendiği ekrandır.
+
+Kullanıcı kaydettiği kişilerin detaylarını
+inceleyebilir, kayıt sayısını görebilir ve
+istediği kişiyi kayıt listesinden çıkarabilir.
+
+React Context API sayesinde Detay ve Kaydedilenler
+ekranları arasında veri senkronizasyonu sağlanır.
+
+
+
 ## Geliştirme Günlüğü
 
 ### 06.12.2026 - Commit 01
@@ -147,6 +161,22 @@ kaydedilen veriler geri yüklenmektedir.
 - Kayıt durumuna göre dinamik buton tasarımı eklendi.
 - Depolama hataları için hata yönetimi oluşturuldu.
 - Eş zamanlı kayıt işlemleri kontrol altına alındı.
+
+
+### 11.12.2026 - Commit 06
+
+- Dinamik Kaydedilenler ekranı geliştirildi.
+- SavedContext üzerinden kayıtlı verilere erişildi.
+- FlatList ile kaydedilen ödül sahipleri listelendi.
+- Dinamik kayıt sayısı eklendi.
+- Kaydedilenler ekranından detay ekranına geçiş sağlandı.
+- Kaydedilenler ekranına kayıt silme butonu eklendi.
+- Ekranlar arası kayıt senkronizasyonu sağlandı.
+- Boş liste görünümü geliştirildi.
+- Liste ekranına yönlendirme butonu eklendi.
+- Yükleniyor ve depolama hatası durumları yönetildi.
+- Kaydedilenler ekranının kart tasarımı geliştirildi.
+
 
 
 ## Ekran Görüntüleri
