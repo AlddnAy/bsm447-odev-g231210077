@@ -11,6 +11,12 @@ import {
   ActivityIndicator,
 } from 'react-native';
 
+import {
+  getLaureateName,
+  getAwardYear,
+  sortByAwardYear,
+} from '../utils/nobelUtils';
+
 import { getNobelLaureates } from '../services/api';
 
 export default function ListScreen({ navigation }) {
@@ -29,7 +35,9 @@ export default function ListScreen({ navigation }) {
 
       const data = await getNobelLaureates();
 
-      setLaureates(data);
+      const sortedData = sortByAwardYear(data);
+
+      setLaureates(sortedData);
 
     } catch (err) {
       setError(
@@ -45,14 +53,6 @@ export default function ListScreen({ navigation }) {
     loadLaureates();
   }, []);
 
-  // Ödül sahibinin adını döndüren fonksiyon
-  function getLaureateName(item) {
-    return (
-      item.knownName?.en ||
-      item.orgName?.en ||
-      'Bilinmeyen ödül sahibi'
-    );
-  }
 
   // Arama metnine göre listeyi filtreleme
   const filteredLaureates = laureates.filter((item) => {
@@ -65,11 +65,7 @@ export default function ListScreen({ navigation }) {
 
     const name = getLaureateName(item);
 
-    const prize = item.nobelPrizes?.find(
-      (prize) => prize.category?.en === 'Physics'
-    );
-
-    const year = prize?.awardYear || 'Bilinmiyor';
+    const year = getAwardYear(item);
 
     return (
       <TouchableOpacity

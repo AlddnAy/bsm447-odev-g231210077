@@ -12,6 +12,11 @@ import {
   Alert,
 } from 'react-native';
 
+import {
+  getPhysicsPrize,
+  calculateAwardAge,
+} from '../utils/nobelUtils';
+
 export default function DetailScreen({ route }) {
 
   // Liste ekranından gönderilen bilgiler
@@ -31,14 +36,13 @@ export default function DetailScreen({ route }) {
   const saved = isSaved(laureate?.id);
 
 
-  // Fizik ödülünü bulma
-  const prize = laureate?.nobelPrizes?.find(
-    (prize) => prize.category?.en === 'Physics'
-  );
+  const prize = getPhysicsPrize(laureate);
 
   // API üzerinden gelen detay bilgileri
-  const birthDate =
-    laureate?.birth?.date || 'Bilgi bulunamadı';
+  const awardAge = calculateAwardAge(
+    laureate?.birth?.date,
+    year
+  );
 
   const birthCountry =
     laureate?.birth?.place?.country?.en ||
@@ -195,6 +199,32 @@ export default function DetailScreen({ route }) {
         <Text style={styles.label}>
           Ödül Yılı
         </Text>
+
+        <View style={styles.divider} />
+
+    <Text style={styles.label}>
+      Ödül Yılındaki Yaşı
+    </Text>
+
+    <View style={styles.ageContainer}>
+
+      <Text style={styles.ageText}>
+
+        {awardAge !== null
+          ? `${awardAge} yaş`
+          : 'Hesaplanamadı'}
+
+      </Text>
+
+      <Text style={styles.ageDescription}>
+
+        {awardAge !== null
+          ? `Ödülü ${awardAge} yaşında aldı`
+          : 'Doğum tarihi veya ödül yılı eksik.'}
+
+      </Text>
+
+    </View>
 
         <Text style={styles.value}>
           {year}
@@ -412,5 +442,24 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     textAlign: 'center',
   },
+  
+  ageContainer: {
+    backgroundColor: '#FFF4D6',
+    borderRadius: 10,
+    padding: 15,
+    marginTop: 5,
+  },
 
+  ageText: {
+    fontSize: 26,
+    fontWeight: 'bold',
+    color: '#92700C',
+  },
+
+  ageDescription: {
+    fontSize: 14,
+    color: '#92700C',
+    marginTop: 5,
+  },
+  
 });

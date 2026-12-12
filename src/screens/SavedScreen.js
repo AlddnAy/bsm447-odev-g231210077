@@ -10,6 +10,11 @@ import {
   Alert,
 } from 'react-native';
 
+import {
+  getLaureateName,
+  getAwardYear,
+} from '../utils/nobelUtils';
+
 import { useSaved } from '../context/SavedContext';
 
 export default function SavedScreen({ navigation }) {
@@ -23,14 +28,6 @@ export default function SavedScreen({ navigation }) {
     loadSavedLaureates,
   } = useSaved();
 
-  // Ödül sahibinin adını al
-  function getLaureateName(item) {
-    return (
-      item.knownName?.en ||
-      item.orgName?.en ||
-      'Bilinmeyen ödül sahibi'
-    );
-  }
 
   // Kaydedilenlerden çıkarma işlemi
   async function handleRemove(id) {
@@ -50,11 +47,7 @@ export default function SavedScreen({ navigation }) {
 
     const name = getLaureateName(item);
 
-    const prize = item.nobelPrizes?.find(
-      (prize) => prize.category?.en === 'Physics'
-    );
-
-    const year = prize?.awardYear || 'Bilinmiyor';
+    const year = getAwardYear(item);
 
     return (
 
