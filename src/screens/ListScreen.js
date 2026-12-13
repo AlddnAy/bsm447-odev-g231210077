@@ -15,6 +15,7 @@ import {
   getLaureateName,
   getAwardYear,
   sortByAwardYear,
+  sortByName,
 } from '../utils/nobelUtils';
 
 import { getNobelLaureates } from '../services/api';
@@ -27,6 +28,10 @@ export default function ListScreen({ navigation }) {
 
   // Arama metnini tutan state
   const [search, setSearch] = useState('');
+
+  const [sortDirection, setSortDirection] = useState('asc');
+
+const [sortMode, setSortMode] = useState('year');
 
   async function loadLaureates() {
     try {
@@ -55,11 +60,38 @@ export default function ListScreen({ navigation }) {
 
 
   // Arama metnine göre listeyi filtreleme
+// Arama metnine göre filtreleme
   const filteredLaureates = laureates.filter((item) => {
+
     const name = getLaureateName(item).toLowerCase();
 
     return name.includes(search.trim().toLowerCase());
   });
+
+  // Seçilen sıralama türünü uygula
+  const sortedLaureates =
+    sortMode === 'year'
+      ? sortByAwardYear(filteredLaureates)
+      : sortByName(filteredLaureates, sortDirection);
+
+  // Alfabetik sıralama yönünü değiştir
+  function toggleSortDirection() {
+
+    if (sortMode === 'year') {
+      setSortMode('name');
+      setSortDirection('asc');
+      return;
+    }
+
+    setSortDirection((previous) =>
+      previous === 'asc' ? 'desc' : 'asc'
+    );
+  }
+
+  // Ödül yılına göre sıralamaya dön
+  function handleYearSort() {
+    setSortMode('year');
+  }
 
   function renderItem({ item }) {
 
@@ -185,12 +217,64 @@ export default function ListScreen({ navigation }) {
 
         <>
 
-          <Text style={styles.resultCount}>
-            {filteredLaureates.length} kayıt bulundu
-          </Text>
+<View style={styles.sortContainer}>
+
+  <TouchableOpacity
+    style={[
+      styles.sortButton,
+      sortMode === 'year' && styles.activeSortButton,
+    ]}
+    onPress={handleYearSort}
+  >
+
+    <Text
+      style={[
+        styles.sortButtonText,
+        sortMode === 'year' && styles.activeSortText,
+      ]}
+    >
+      Ödül Yılı
+    </Text>
+
+  </TouchableOpacity>
+
+  <TouchableOpacity
+    style={[
+      styles.sortButton,
+      sortMode === 'name' && styles.activeSortButton,
+    ]}
+    onPress={toggleSortDirection}
+  >
+
+    <Text
+      style={[
+        styles.sortButtonText,
+        sortMode === 'name' && styles.activeSortText,
+      ]}
+    >
+      {sortDirection === 'asc' ? 'A → Z' : 'Z → A'}
+    </Text>
+
+  </TouchableOpacity>
+
+</View>
+
+<Text style={styles.sortInfo}>
+  Sıralama: {
+    sortMode === 'year'
+      ? 'Ödül yılına göre'
+      : sortDirection === 'asc'
+        ? 'A → Z'
+        : 'Z → A'
+  }
+</Text>
+
+<Text style={styles.resultCount}>
+  {sortedLaureates.length} kayıt bulundu
+</Text>
 
           <FlatList
-            data={filteredLaureates}
+              data={sortedLaureates}
             renderItem={renderItem}
             keyExtractor={(item) => String(item.id)}
             showsVerticalScrollIndicator={false}
@@ -394,5 +478,25 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 10,
   },
+  activeSortButton: {
+  backgroundColor: '#172554',
+  borderColor: '#172554',
+},
+
+sortButtonText: {
+  fontSize: 14,
+  fontWeight: 'bold',
+  color: '#172554',
+},
+
+activeSortText: {
+  color: '#FFFFFF',
+},
+
+sortInfo: {
+  fontSize: 13,
+  color: '#64748B',
+  marginBottom: 8,
+},
 
 });

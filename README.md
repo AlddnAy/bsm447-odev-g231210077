@@ -177,6 +177,33 @@ ekranları arasında veri senkronizasyonu sağlanır.
 - Yükleniyor ve depolama hatası durumları yönetildi.
 - Kaydedilenler ekranının kart tasarımı geliştirildi.
 
+### 12.12.2026 - Commit 07
+
+- Nobel ödül yılındaki yaş hesaplama sistemi geliştirildi.
+- Doğum tarihinden doğum yılı elde edildi.
+- Sayısal veri dönüşümü ve doğrulama eklendi.
+- Eksik veriler için yaş hesaplama kontrolü sağlandı.
+- Hesaplanan yaş detay ekranında gösterildi.
+- Ödül sahipleri ödül yılına göre sıralandı.
+- Aynı yıldaki ödül sahipleri alfabetik olarak sıralandı.
+- utils/nobelUtils.js yardımcı fonksiyon dosyası oluşturuldu.
+- Ortak Nobel veri fonksiyonları merkezi hale getirildi.
+- Liste, Detay ve Kaydedilenler ekranlarında kod tekrarı azaltıldı.
+- Yaş bilgisi için yeni arayüz tasarımı oluşturuldu.
+
+### 13.12.2026 - Commit 08
+
+- A-Z / Z-A alfabetik sıralama özelliği eklendi.
+- nobelUtils.js dosyasına sortByName fonksiyonu eklendi.
+- localeCompare ile alfabetik sıralama sağlandı.
+- Sıralama yönü useState ile yönetildi.
+- Dinamik sıralama butonları oluşturuldu.
+- Aktif sıralama türü ekranda gösterildi.
+- Ödül yılına göre sıralama seçeneği korundu.
+- Arama ve sıralama sistemleri birlikte çalışacak
+  şekilde düzenlendi.
+- Öğrenciye atanan 2 numaralı ek kural tamamlandı.
+
 
 
 ## Ekran Görüntüleri

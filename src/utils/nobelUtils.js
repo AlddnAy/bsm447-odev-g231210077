@@ -69,3 +69,18 @@ export function sortByAwardYear(laureates) {
     return yearA - yearB;
   });
 }
+
+export function sortByName(laureates, direction = 'asc') {
+
+  return [...laureates].sort((a, b) => {
+
+    const nameA = getLaureateName(a);
+    const nameB = getLaureateName(b);
+
+    if (direction === 'asc') {
+      return nameA.localeCompare(nameB, 'en');
+    }
+
+    return nameB.localeCompare(nameA, 'en');
+  });
+}
