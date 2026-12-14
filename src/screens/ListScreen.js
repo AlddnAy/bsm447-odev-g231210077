@@ -154,9 +154,9 @@ const [sortMode, setSortMode] = useState('year');
         Nobel Ödülleri
       </Text>
 
-      <Text style={styles.subtitle}>
-        Fizik Ödülü Sahipleri
-      </Text>
+<Text style={styles.sourceText}>
+  Veri kaynağı: Nobel Prize API
+</Text>
 
       <View style={styles.searchContainer}>
 
@@ -303,6 +303,13 @@ const [sortMode, setSortMode] = useState('year');
 }
 
 const styles = StyleSheet.create({
+
+  sourceText: {
+  fontSize: 12,
+  color: '#64748B',
+  fontStyle: 'italic',
+  marginBottom: 15,
+},
 
   container: {
     flex: 1,

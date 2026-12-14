@@ -204,6 +204,19 @@ ekranları arasında veri senkronizasyonu sağlanır.
   şekilde düzenlendi.
 - Öğrenciye atanan 2 numaralı ek kural tamamlandı.
 
+### 14.12.2026 - Commit 09
+
+- Uygulama adı ve kimliği özelleştirildi.
+- Uygulama simgesi düzenlendi.
+- Android paket adı tanımlandı.
+- Alt navigasyon sekmelerine simgeler eklendi.
+- Navigasyon tasarımı iyileştirildi.
+- API veri kaynağı bilgisi eklendi.
+- Ödül yaşı hesaplama açıklaması düzenlendi.
+- Expo Doctor ile proje kontrolü gerçekleştirildi.
+- EAS Build yapılandırması oluşturuldu.
+- Android APK üretimi başlatıldı.
+
 
 
 ## Ekran Görüntüleri

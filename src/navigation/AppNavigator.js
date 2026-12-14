@@ -21,13 +21,48 @@ const Tab = createBottomTabNavigator();
 
 function TabNavigator() {
   return (
-    <Tab.Navigator
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: '#172554',
-        tabBarInactiveTintColor: '#64748B',
-      }}
-    >
+<Tab.Navigator
+  screenOptions={({ route }) => ({
+    headerShown: false,
+
+    tabBarActiveTintColor: '#172554',
+    tabBarInactiveTintColor: '#64748B',
+
+    tabBarLabelStyle: {
+      fontSize: 12,
+      fontWeight: '600',
+    },
+
+    tabBarStyle: {
+      backgroundColor: '#FFFFFF',
+      borderTopColor: '#E2E8F0',
+    },
+
+    tabBarIcon: ({ focused, color, size }) => {
+
+      let iconName;
+
+      if (route.name === 'Liste') {
+        iconName = focused
+          ? 'list-circle'
+          : 'list-circle-outline';
+      } else {
+        iconName = focused
+          ? 'bookmark'
+          : 'bookmark-outline';
+      }
+
+      return (
+        <Ionicons
+          name={iconName}
+          size={size}
+          color={color}
+        />
+      );
+    },
+  })}
+>
+    
 
       <Tab.Screen
         name="Liste"
