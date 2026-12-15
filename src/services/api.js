@@ -1,21 +1,15 @@
 
-import React from 'react';
+const API_URL =
+  'https://api.nobelprize.org/2.1/laureates?limit=30&nobelPrizeCategory=phy';
 
-import AppNavigator from './src/navigation/AppNavigator';
+export async function getNobelLaureates() {
+  const response = await fetch(API_URL);
 
-import {
-  SavedProvider
-} from './src/context/SavedContext';
+  if (!response.ok) {
+    throw new Error('API bağlantısı başarısız.');
+  }
 
-export default function App() {
+  const data = await response.json();
 
-  return (
-
-    <SavedProvider>
-
-      <AppNavigator />
-
-    </SavedProvider>
-
-  );
+  return data.laureates;
 }

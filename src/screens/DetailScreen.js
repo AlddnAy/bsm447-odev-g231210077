@@ -44,6 +44,9 @@ export default function DetailScreen({ route }) {
     year
   );
 
+  const birthDate =
+    laureate?.birth?.date || 'Bilgi bulunamadı';
+
   const birthCountry =
     laureate?.birth?.place?.country?.en ||
     'Bilgi bulunamadı';
@@ -69,7 +72,17 @@ export default function DetailScreen({ route }) {
       return;
     }
 
+    try {
+      await Linking.openURL(wikipediaUrl);
+    } catch (error) {
+      Alert.alert(
+        'Hata',
+        'Wikipedia sayfası açılamadı.'
+      );
+    }
+  }
 
+  // Kaydet / kaldır butonu
   async function handleSave() {
 
     if (!laureate?.id) {
@@ -98,17 +111,6 @@ export default function DetailScreen({ route }) {
       Alert.alert(
         'Hata',
         'Kayıt işlemi tamamlanamadı.'
-      );
-    }
-  }
-
-
-    try {
-      await Linking.openURL(wikipediaUrl);
-    } catch (error) {
-      Alert.alert(
-        'Hata',
-        'Wikipedia sayfası açılamadı.'
       );
     }
   }
@@ -200,6 +202,10 @@ export default function DetailScreen({ route }) {
           Ödül Yılı
         </Text>
 
+        <Text style={styles.value}>
+          {year}
+        </Text>
+
         <View style={styles.divider} />
 
     <Text style={styles.label}>
@@ -225,10 +231,6 @@ export default function DetailScreen({ route }) {
       </Text>
 
     </View>
-
-        <Text style={styles.value}>
-          {year}
-        </Text>
 
         <View style={styles.divider} />
 
@@ -285,20 +287,6 @@ export default function DetailScreen({ route }) {
 
 )}
 
-
-      {/* Kaydet butonu sonraki committe
-          aktif hale getirilecek */}
-
-      <TouchableOpacity
-        style={styles.saveButton}
-        disabled={true}
-      >
-
-        <Text style={styles.saveButtonText}>
-          Kaydet
-        </Text>
-
-      </TouchableOpacity>
 
     </ScrollView>
   );

@@ -49,11 +49,6 @@ gösterileceği ekrandır.
 Kullanıcının kaydettiği ödül sahiplerinin
 gösterileceği ekrandır.
 
-## Kalıcı Veri Yöntemi
-
-AsyncStorage kullanılacaktır.
-Henüz geliştirme aşamasındadır.
-
 ## Projenin Çalıştırılması
 
 npm install
@@ -221,13 +216,21 @@ ekranları arasında veri senkronizasyonu sağlanır.
 
 ## Ekran Görüntüleri
 
-Proje tamamlandığında eklenecektir.
+Android emülatörde (Medium Phone API 37, Expo Go) alınmıştır.
+
+| Liste | Detay | Kaydedilenler |
+|---|---|---|
+| ![Liste](docs/screenshots/1-liste.png) | ![Detay](docs/screenshots/2-detay.png) | ![Kaydedilenler](docs/screenshots/3-kaydedilenler.png) |
 
 ## APK Bağlantısı
 
-Proje tamamlandığında eklenecektir.
+Android APK (EAS preview build, Android telefona doğrudan kurulabilir):
+
+https://expo.dev/accounts/alddnay/projects/nobel-fizik-odulleri/builds/f0d5bf2b-1232-4d76-a375-ff46bc6d99a8
 
 ## Uygulama Tanıtım Videosu
 
-Proje tamamlandığında eklenecektir.
+Emülatörde alınmış kısa (yaklaşık 50 sn) tanıtım videosu: [docs/screenshots/demo.mp4](docs/screenshots/demo.mp4)
+
+Not: Teslim için bu video YouTube/Drive gibi bir bağlantıyla da paylaşılabilir.
 

@@ -55,6 +55,8 @@ const [sortMode, setSortMode] = useState('year');
   }
 
   useEffect(() => {
+    // shortcut: ilk yükleme için senkron setState kabul; veri gelince render yeniden olur
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadLaureates();
   }, []);
 
